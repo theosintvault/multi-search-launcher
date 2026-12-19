@@ -1,14 +1,26 @@
 # Multi-Search Launcher
 
-High-speed request orchestration engine for parallel cross-platform entity reconnaissance.
+A Python utility that submits a query to configured public search engines concurrently and records the returned request status and URL.
 
-[Launch Multi-Search](https://theosintvault.io)
+## Run
 
-## Core Capabilities
-* Parallel Execution: Trigger simultaneous queries across 2,000+ mapped endpoints.
-* Request Throttling: Built-in delays to maintain OpSec and avoid automated detection.
-* Selector Mapping: Targeted pings across social, corporate, and public record databases.
+```sh
+python multi_search_launcher.py search "example query"
+python multi_search_launcher.py list-categories
+python multi_search_launcher.py stats
+```
 
-## Technical Specifications
-* Protocol: HTTPS / Asynchronous REST
-* Logic: Custom selector mapping per platform
+The tool records request metadata and HTTP status. It does not parse or reproduce search result pages.
+
+## Dependency
+
+```sh
+python -m pip install aiohttp
+```
+
+## Tests
+
+```sh
+python -m pip install pytest
+pytest
+```
