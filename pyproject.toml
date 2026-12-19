@@ -1,0 +1,8 @@
+[project]
+name = "osint-vault-multi-search-launcher"
+version = "1.0.0"
+requires-python = ">=3.10"
+dependencies = ["aiohttp>=3.9,<4"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
