@@ -223,6 +223,12 @@ def main():
         result = asyncio.run(launcher.launch_multi_search(query))
         print(json.dumps(result, indent=2, default=str))
     
+    elif command == "batch" and len(sys.argv) >= 3:
+        with open(sys.argv[2], encoding="utf-8") as query_file:
+            queries = [line.strip() for line in query_file if line.strip()]
+        results = asyncio.run(launcher.launch_batch_searches(queries))
+        print(json.dumps(results, indent=2, default=str))
+    
     elif command == "list-categories":
         for category in launcher.list_search_categories():
             print(category)
