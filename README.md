@@ -1,26 +1,11 @@
 # Multi-Search Launcher
 
-A Python utility that submits a query to configured public search engines concurrently and records the returned request status and URL.
+The Python implementation is in `multi_search_launcher.py`. Batch execution is asynchronous and can be awaited from an existing event loop. Install `aiohttp` before use.
 
-## Run
+## Requirements
 
-```sh
-python multi_search_launcher.py search "example query"
-python multi_search_launcher.py list-categories
-python multi_search_launcher.py stats
-```
+Python 3.10 or later. The Multi-Search Launcher also requires `aiohttp` (`python -m pip install aiohttp`).
 
-The tool records request metadata and HTTP status. It does not parse or reproduce search result pages.
+## Source
 
-## Dependency
-
-```sh
-python -m pip install aiohttp
-```
-
-## Tests
-
-```sh
-python -m pip install pytest
-pytest
-```
+The implementation is in the Python module at the repository root. Import the module to use its class API, or run the documented CLI commands where provided.
