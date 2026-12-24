@@ -7,8 +7,7 @@ from datetime import datetime
 
 class MultiSearchLauncher:
     """
-    Multi-Search Launcher: Search Aggregation Tool
-    Executes investigative queries across multiple search engines simultaneously.
+    Sends a query to configured search engines and records each request result.
     """
     
     def __init__(self):
