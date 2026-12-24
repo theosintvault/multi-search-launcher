@@ -4,7 +4,7 @@ The Python implementation is in `multi_search_launcher.py`. Batch execution is a
 
 ## Requirements
 
-Python 3.10 or later. The Multi-Search Launcher also requires `aiohttp` (`python -m pip install aiohttp`).
+Python 3.10 or later.
 
 ## Source
 
