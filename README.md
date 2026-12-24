@@ -1,11 +1,36 @@
 # Multi-Search Launcher
 
-The Python implementation is in `multi_search_launcher.py`. Batch execution is asynchronous and can be awaited from an existing event loop. Install `aiohttp` before use.
+Sends a query to configured search engines and records each request result. Requests run concurrently. The tool reports the HTTP status and result URL; it does not collect or parse the search results page.
+
+## Search engines
+
+The current configuration includes Google, Bing, DuckDuckGo, Yandex, GitHub, Shodan, Censys, Have I Been Pwned, Wayback Machine, Twitter, and Reddit.
 
 ## Requirements
 
-Python 3.10 or later.
+Python 3.10 or later. Install the dependencies:
 
-## Source
+```sh
+python -m pip install -r requirements.txt
+```
 
-The implementation is in the Python module at the repository root. Import the module to use its class API, or run the documented CLI commands where provided.
+## Run a search
+
+```sh
+python multi_search_launcher.py search "example query"
+```
+
+Run searches from a text file, one query per line:
+
+```sh
+python multi_search_launcher.py batch queries.txt
+```
+
+List configured categories and engines:
+
+```sh
+python multi_search_launcher.py list-categories
+python multi_search_launcher.py list-engines general
+```
+
+The command-line tool prints JSON results. Search engines can block requests, return errors, or change their URLs. Check the response status before treating a request as successful.
